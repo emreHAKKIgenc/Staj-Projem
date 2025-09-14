@@ -1,0 +1,33 @@
+@model List<Skill>
+@{
+    ViewData["Title"] = "Yetenekler";
+}
+
+<section class="skills-section section-container">
+    <div class="section-content">
+        <div class="container">
+            <h2 class="text-center mb-5">Yetenekler</h2>
+            <div class="row justify-content-center">
+                @foreach (var category in Model.Select(s => s.Category).Distinct())
+                {
+                    <div class="col-md-4 mb-4">
+                        <h3 class="h4 mb-4">@category</h3>
+                        @foreach (var skill in Model.Where(s => s.Category == category))
+                        {
+                            <div class="mb-4">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>@skill.Name</span>
+                                    <span>@skill.Percentage%</span>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar" role="progressbar" style="width: @(skill.Percentage)%" 
+                                         aria-valuenow="@skill.Percentage" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>

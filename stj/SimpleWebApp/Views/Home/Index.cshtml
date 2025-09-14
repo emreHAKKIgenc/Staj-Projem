@@ -1,0 +1,26 @@
+﻿@model About
+@{
+    ViewData["Title"] = "Anasayfa";
+}
+
+<div class="hero-section section-container">
+    <div class="section-content text-center">
+        <div class="container">
+            <img src="@Model.ImageUrl" alt="@Model.Name" class="rounded-circle mb-4" style="width: 180px; height: 180px; object-fit: cover;">
+            <h1 class="display-4 mb-3">@Model.Name</h1>
+            <h2 class="lead mb-4">@Model.Title</h2>
+            <p class="mb-4">@Model.Description</p>
+            <div class="social-links">
+                <a href="@Model.GitHub" target="_blank" class="btn btn-outline-light mx-2">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+                <a href="@Model.LinkedIn" target="_blank" class="btn btn-outline-light mx-2">
+                    <i class="fab fa-linkedin"></i> LinkedIn
+                </a>
+                <a href="mailto:@Model.Email" class="btn btn-outline-light mx-2">
+                    <i class="fas fa-envelope"></i> Email
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
